@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/overpass';
+
+/* Colours follow hospital wayfinding signs: deep teal boards, yellow arrows. */
+@theme {
+  --font-sans: 'Overpass Variable', system-ui, sans-serif;
+  --color-ink: #0d2b34;
+  --color-muted: #4b6670;
+  --color-line: #d3e1e4;
+  --color-wash: #f1f6f7;
+  --color-board: #083845;
+  --color-board-line: #1f5160;
+  --color-brand: #0a677d;
+  --color-brand-dark: #07505f;
+  --color-tint: #dff0f3;
+  --color-sign: #ffc72c;
+}
+
+@layer base {
+  body { @apply bg-wash text-ink antialiased; }
+  h1, h2, h3 { @apply font-bold tracking-tight text-balance; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-sign); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .panel { @apply rounded-lg border border-line bg-white; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 pt-0.5 text-base font-semibold transition-colors disabled:opacity-50; }
+  .btn-main { @apply bg-brand text-white hover:bg-brand-dark; }
+  .btn-sign { @apply bg-sign text-board hover:bg-[#ffd75f]; }
+  .btn-line { @apply border border-line bg-white text-ink hover:border-brand hover:text-brand; }
+  .btn-danger { @apply border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+  .field { @apply block w-full min-h-11 rounded-md border border-[#8ba4ac] bg-white px-3 pt-0.5 text-base text-ink placeholder:text-[#627b84]; }
+  textarea.field { @apply py-2; }
+  .link { @apply font-semibold text-brand underline underline-offset-4 hover:text-brand-dark; }
+}
+
+dialog { margin: auto; }
+dialog::backdrop { background: rgb(8 56 69 / 0.6); }
+
+/* The torn edge between the two halves of an appointment slip. */
+.slip-stub { border-right: 2px dashed var(--color-line); }
+@media (max-width: 639px) {
+  .slip-stub { border-right: 0; border-bottom: 2px dashed var(--color-line); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
